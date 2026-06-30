@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/Frontend/src/assets/logo variations/second.png" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>ApexMind Technologies — Full-Stack Web Development & Booking Systems</title>
+    <meta name="description" content="ApexMind Technologies is a freelance full-stack development practice building production-ready web applications and booking systems for small businesses, using Django, React, and PostgreSQL." />
+
+    <meta property="og:title" content="ApexMind Technologies — Full-Stack Web Development" />
+    <meta property="og:description" content="Production-ready web applications and booking systems for small businesses, built with Django, React, and PostgreSQL." />
+    <meta property="og:type" content="website" />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="ApexMind Technologies — Full-Stack Web Development" />
+    <meta name="twitter:description" content="Production-ready web applications and booking systems for small businesses, built with Django, React, and PostgreSQL." />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+
+    <style>
+      #initial-loader {
+        position: fixed;
+        inset: 0;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 16px;
+        background: #ffffff;
+        z-index: 9999;
+      }
+      #initial-loader .loader-mark {
+        width: 32px;
+        height: 32px;
+        border-radius: 8px;
+        background: linear-gradient(135deg, #2563eb, #6366f1);
+        transform: rotate(45deg);
+        animation: loader-pulse 1.2s ease-in-out infinite;
+      }
+      #initial-loader .loader-text {
+        font-family: ui-sans-serif, system-ui, sans-serif;
+        font-size: 14px;
+        color: #52525b;
+        letter-spacing: 0.02em;
+      }
+      @keyframes loader-pulse {
+        0%, 100% { transform: rotate(45deg) scale(1); opacity: 1; }
+        50% { transform: rotate(45deg) scale(0.85); opacity: 0.6; }
+      }
+    </style>
+  </head>
+  <body>
+    <div id="root"><div id="initial-loader"><div class="loader-mark"></div><span class="loader-text">ApexMind Technologies</span></div></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>
