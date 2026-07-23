@@ -2,23 +2,51 @@
 <html lang="en" class="scroll-smooth">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/Frontend/src/assets/logo variations/second.png" />
+    <link rel="icon" type="image/png" href="/src/assets/logo%20variations/second.png" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0a0b0d" />
 
-    <title>ApexMind Technologies — Full-Stack Web Development & Booking Systems</title>
-    <meta name="description" content="ApexMind Technologies is a freelance full-stack development practice building production-ready web applications and booking systems for small businesses, using Django, React, and PostgreSQL." />
+    <title>ApexMind Technologies — Full-Stack Developer for Booking Systems & Web Apps</title>
+    <meta name="description" content="ApexMind Technologies is a freelance full-stack development practice building production-ready web applications, booking systems, and REST APIs for small businesses, using Django, React, and PostgreSQL." />
 
-    <meta property="og:title" content="ApexMind Technologies — Full-Stack Web Development" />
+    <meta property="og:title" content="ApexMind Technologies — Full-Stack Developer for Booking Systems & Web Apps" />
     <meta property="og:description" content="Production-ready web applications and booking systems for small businesses, built with Django, React, and PostgreSQL." />
     <meta property="og:type" content="website" />
+    <meta property="og:locale" content="en_IN" />
 
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="ApexMind Technologies — Full-Stack Web Development" />
+    <meta name="twitter:title" content="ApexMind Technologies — Full-Stack Developer for Booking Systems & Web Apps" />
     <meta name="twitter:description" content="Production-ready web applications and booking systems for small businesses, built with Django, React, and PostgreSQL." />
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "ProfessionalService",
+        "name": "ApexMind Technologies",
+        "founder": {
+          "@type": "Person",
+          "name": "Yesh Raj Bhattarai"
+        },
+        "description": "Freelance full-stack development practice building production-ready web applications, booking systems, and REST APIs for small businesses.",
+        "areaServed": "IN",
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Gangtok",
+          "addressRegion": "Sikkim",
+          "addressCountry": "IN"
+        },
+        "email": "bhattaraiyeshraj@gmail.com",
+        "telephone": "+91-99336-71823",
+        "sameAs": [
+          "https://github.com/yeshrajbhattarai",
+          "https://linkedin.com/in/yesh-raj-bhattarai-1b1b4a30b"
+        ]
+      }
+    </script>
 
     <style>
       #initial-loader {
@@ -29,26 +57,29 @@
         align-items: center;
         justify-content: center;
         gap: 16px;
-        background: #ffffff;
+        background: #0a0b0d;
         z-index: 9999;
       }
       #initial-loader .loader-mark {
         width: 32px;
         height: 32px;
         border-radius: 8px;
-        background: linear-gradient(135deg, #2563eb, #6366f1);
+        background: linear-gradient(135deg, #6366f1, #818cf8);
         transform: rotate(45deg);
         animation: loader-pulse 1.2s ease-in-out infinite;
       }
       #initial-loader .loader-text {
         font-family: ui-sans-serif, system-ui, sans-serif;
         font-size: 14px;
-        color: #52525b;
+        color: #9a9ea8;
         letter-spacing: 0.02em;
       }
       @keyframes loader-pulse {
         0%, 100% { transform: rotate(45deg) scale(1); opacity: 1; }
         50% { transform: rotate(45deg) scale(0.85); opacity: 0.6; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        #initial-loader .loader-mark { animation: none; }
       }
     </style>
   </head>

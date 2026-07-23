@@ -1,17 +1,71 @@
 @import "tailwindcss";
 
 @theme {
-  --color-bg: #ffff;
-  --color-surface: #f2f7f4;
-  --color-ink: #0f1a14;
-  --color-muted: #5b6b62;
-  --color-accent: #16a34a;
-  --color-accent-2: #0c1f17;
-  --color-dark: #0c1f17;
+  /* Surfaces — dark-first, near-black rather than pure black */
+  --color-bg: #0a0b0d;
+  --color-surface: #101216;
+  --color-surface-2: #16181d;
+  --color-border: #ffffff14;
+  --color-border-strong: #ffffff26;
+
+  /* Light-panel counterpart, used sparingly for contrast blocks */
+  --color-paper: #fafafa;
+  --color-paper-ink: #0a0b0d;
+  --color-paper-border: #e4e4e7;
+
+  /* Text */
+  --color-ink: #fafafa;
+  --color-muted: #9a9ea8;
+  --color-muted-2: #6b6f78;
+
+  /* Accent — refined indigo, the single interactive color */
+  --color-accent: #6366f1;
+  --color-accent-2: #818cf8;
+  --color-accent-ink: #eef0ff;
+
+  /* Status — reserved only for availability / live indicators */
+  --color-status: #34d399;
+
   --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
   --font-display: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+
+  /* Radius scale */
+  --radius-sm: 0.5rem;
+  --radius-md: 0.75rem;
+  --radius-lg: 1rem;
+  --radius-xl: 1.5rem;
+  --radius-2xl: 2rem;
+
+  /* Elevation scale */
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.24);
+  --shadow-md: 0 12px 28px rgba(0, 0, 0, 0.28);
+  --shadow-lg: 0 32px 64px rgba(0, 0, 0, 0.4);
+
+  /* Motion tokens — shared by CSS transitions and Motion's transition prop */
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --duration-fast: 150ms;
+  --duration-base: 250ms;
+  --duration-slow: 500ms;
+
+  /* Section rhythm */
+  --spacing-section: 5rem;
+  --spacing-section-lg: 7rem;
 }
 
 body {
   @apply bg-bg text-ink font-sans antialiased;
+}
+
+::selection {
+  background-color: var(--color-accent);
+  color: var(--color-ink);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }

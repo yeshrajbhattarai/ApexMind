@@ -1,6 +1,10 @@
 import { useState } from 'react'
+import Input from '../ui/Input'
+import Textarea from '../ui/Textarea'
+import Select from '../ui/Select'
+import Button from '../ui/Button'
 
-const WEB3FORMS_ACCESS_KEY = '765fa634-68f7-4b3e-baf5-04d679c355ec'
+const WEB3FORMS_ACCESS_KEY = import.meta.env.VITE_WEB3FORMS_ACCESS_KEY
 
 function ContactForm() {
   const [status, setStatus] = useState('idle')
@@ -44,7 +48,7 @@ function ContactForm() {
 
   if (status === 'success') {
     return (
-      <div className="rounded-2xl border border-white/20 bg-white/5 p-8 text-center">
+      <div className="rounded-xl border border-border-strong bg-white/5 p-8 text-center">
         <p className="text-white font-semibold text-lg mb-1">Got it — thanks!</p>
         <p className="text-white/60 text-sm">I'll get back to you within a day.</p>
       </div>
@@ -52,67 +56,62 @@ function ContactForm() {
   }
 
   return (
-    <form onSubmit={handleSubmit} className="rounded-2xl border border-white/20 bg-white/5 p-6 md:p-8 text-left space-y-4">
+    <form onSubmit={handleSubmit} className="rounded-xl border border-border-strong bg-white/5 p-6 md:p-8 text-left space-y-4">
       <div className="grid md:grid-cols-2 gap-4">
-        <input
+        <Input
+          id="contact-name"
+          label="Your name"
           type="text"
           name="name"
           required
           placeholder="Your name"
           value={formData.name}
           onChange={handleChange}
-          className="bg-white/10 border border-white/20 rounded-lg px-4 py-3 text-white placeholder:text-white/40 text-sm focus:outline-none focus:border-accent transition-colors"
         />
-        <input
+        <Input
+          id="contact-email"
+          label="Your email"
           type="email"
           name="email"
           required
           placeholder="Your email"
           value={formData.email}
           onChange={handleChange}
-          className="bg-white/10 border border-white/20 rounded-lg px-4 py-3 text-white placeholder:text-white/40 text-sm focus:outline-none focus:border-accent transition-colors"
         />
       </div>
 
-      <input
+      <Input
+        id="contact-phone"
+        label="Phone number (optional)"
         type="tel"
         name="phone"
         placeholder="Phone number (optional)"
         value={formData.phone}
         onChange={handleChange}
-        className="w-full bg-white/10 border border-white/20 rounded-lg px-4 py-3 text-white placeholder:text-white/40 text-sm focus:outline-none focus:border-accent transition-colors"
       />
 
-      <select
-        name="project_type"
-        value={formData.project_type}
-        onChange={handleChange}
-        className="w-full bg-white/10 border border-white/20 rounded-lg px-4 py-3 text-white text-sm focus:outline-none focus:border-accent transition-colors"
-      >
-        <option value="" className="text-ink">What kind of project?</option>
-        <option value="Booking system" className="text-ink">Booking / business management system</option>
-        <option value="Website" className="text-ink">Website for my business</option>
-        <option value="Web app" className="text-ink">Full web application</option>
-        <option value="Other" className="text-ink">Something else</option>
-      </select>
+      <Select id="contact-project-type" label="What kind of project?" name="project_type" value={formData.project_type} onChange={handleChange}>
+        <option value="">What kind of project?</option>
+        <option value="Booking system">Booking / business management system</option>
+        <option value="Website">Website for my business</option>
+        <option value="Web app">Full web application</option>
+        <option value="Other">Something else</option>
+      </Select>
 
-      <textarea
+      <Textarea
+        id="contact-message"
+        label="Tell me about your project"
         name="message"
         required
         rows="4"
         placeholder="Tell me a bit about what you're trying to build..."
         value={formData.message}
         onChange={handleChange}
-        className="w-full bg-white/10 border border-white/20 rounded-lg px-4 py-3 text-white placeholder:text-white/40 text-sm focus:outline-none focus:border-accent transition-colors resize-none"
       />
 
-      <button
-        type="submit"
-        disabled={status === 'sending'}
-        className="w-full bg-accent text-white font-medium px-6 py-3 rounded-lg shadow-lg shadow-accent/30 hover:bg-accent-2 transition-all disabled:opacity-60"
-      >
+      <Button as="button" type="submit" variant="primary" magnetic={false} disabled={status === 'sending'} className="w-full disabled:opacity-60">
         {status === 'sending' ? 'Sending...' : 'Send message'}
-      </button>
+      </Button>
 
       {status === 'error' && (
         <p className="text-red-300 text-sm text-center">Something went wrong — try emailing me directly instead.</p>

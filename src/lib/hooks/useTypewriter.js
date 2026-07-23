@@ -12,9 +12,11 @@ function useTypewriter(words, { typingSpeed = 90, deletingSpeed = 45, pauseTime 
     }
 
     if (deleting && subIndex === 0) {
-      setDeleting(false)
-      setIndex((prev) => (prev + 1) % words.length)
-      return
+      const nextWordTimeout = setTimeout(() => {
+        setDeleting(false)
+        setIndex((prev) => (prev + 1) % words.length)
+      }, 0)
+      return () => clearTimeout(nextWordTimeout)
     }
 
     const timeout = setTimeout(() => {
